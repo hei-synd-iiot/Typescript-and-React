@@ -188,7 +188,7 @@ runner like `gulp` or `grunt`. GoLand for example has built-in support for Types
 using the `Tasks: Run Build Task` command. Many other IDEs also have built-in support for Typescript or can be extended using plugins, so please check the documentation of your 
 IDE of choice how Typescript can be integrated.
 
-## Basic Syntax
+## Basic Typescript Syntax
 
 ### Variables
 
@@ -397,7 +397,337 @@ An interface in TypeScript defines the **expected structure of an object**. It s
     Jumping!
     ```
 
-??? important "Typescript interfaces are named collections of method signatures and **attributes**."
-    
+!!! important "Typescript interfaces are named collections of method signatures and **attributes**."
+
+### Classes
+
+In TypeScript, classes are used to define the structure and behavior of objects in an object-oriented way. They support features like inheritance, encapsulation, and polymorphism, 
+making it easier to organize and reuse code. You can define properties, methods, constructors, and use access modifiers (`public`, `private`, `protected`) to control visibility. 
+TypeScript also allows classes to implement interfaces and extend other classes for more flexible design patterns.
+
+```typescript linenums="1"
+--8<-- "examples/Classes.ts"
+```
+
+1. Classes are defined using the `class` keyword. Here we define a class `Animal`.
+2. The class has a property `name` of type `string`. The property is declared as `private`, which means it can only be accessed within the class itself. Additionally, the property 
+   is marked as `readonly`, which means it can only be assigned a value once, either at the point of declaration or within the constructor.
+3. The `constructor` method is a special method for creating and initializing an object created with a class. Here we define a constructor that takes a `name` parameter and assigns 
+   it to the `name` property of the class.
+4. The class has a method `move()` that takes the distance to move as a prameter. The method is declared as `public`, which means it can be accessed from outside the class. The 
+   parameter has a default value of `0`, which means that if no value is provided when the method is called, it will default to `0`.
+5. Here we define an object `Dog` that is an instance of the `Animal` class. We pass the name `Dog` to the constructor.
+6. We call the `move()` method on the `Dog` object, passing `10` as the distance to move.
+
+!!! important "Typescript supports **object-oriented programming**."
+
+### Embedding Typescript into HTML
+
+To embed TypeScript into an HTML page, you typically write your TypeScript code in a `.ts` file and compile it to JavaScript using the TypeScript compiler (`tsc`). The resulting 
+`.js` file is then included in your HTML using a `<script>` tag. You can also use bundlers like Webpack or tools like Vite for more complex setups.
+
+```typescript linenums="1" title="script.ts"
+--8<-- "examples/Embed/script.ts"
+```
+
+This file will be compiled to JavaScript using the TypeScript compiler:
+
+```bash
+tsc script.ts
+```
+
+The resulting `script.js` file will look like this:
+
+```javascript linenums="1" title="script.js"
+--8<-- "examples/Embed/script.js"
+```
+
+You can then include the compiled JavaScript file in your HTML page like this:
+
+```html linenums="1" title="index.html"
+--8<-- "examples/Embed/index.html"
+```
+
+The `<script>` tag includes the compiled JavaScript file, allowing the TypeScript code to run in the browser. 
+The `defer` attribute ensures that the script is executed after the HTML document has been fully parsed. This is required because the script accesses the DOM elements, which need 
+to be loaded before the script runs.
+
+!!! important "TypeScript can be embedded into HTML via a `<script>` tag with a `src` attribute pointing to the compiled JavaScript file."
+
+??? tip "Using the `defer` attribute in the `<script>` tag is a good practice."
+    The `defer` attribute ensures that the script is executed after the HTML document has been fully parsed. This is particularly important when the script interacts with DOM 
+    elements, as it guarantees that those elements are available when the script runs.
+
+### Modules
+
+Modules in TypeScript are a way to organize and encapsulate code into separate files, allowing for better maintainability and reusability. Each module can export variables,
+functions, classes, or interfaces, which can then be imported and used in other modules. This helps to avoid global namespace pollution and makes it easier to manage dependencies 
+between different parts of an application.
+
+Here’s a simple example of how to create and use modules in TypeScript:
+
+First you need to enable module support in your `tsconfig.json` file by setting the `module` option to a module system like `commonjs`, `es6`, or `amd`.
+
+```json linenums="1" title="tsconfig.json"
+--8<-- "examples/Modules/tsconfig.json"
+```
+
+1. The `target` option specifies the JavaScript version to which TypeScript code will be compiled. Here it is set to `es2016`. This means that the TypeScript compiler will 
+   generate JavaScript code that is compatible with ECMAScript 2016.
+2. The `module` option specifies the module system to be used in the compiled JavaScript code. Here it is set to `es6`, which means that the TypeScript compiler will generate 
+   JavaScript code that uses the ECMAScript 2015 (ES6) module syntax. This allows you to use `import` and `export` statements in your TypeScript code, which will be translated to 
+   the corresponding ES6 module syntax in the generated JavaScript code. Modern Browsers support ES6 modules natively, making it a good choice for web development.
+
+Now we can create a module in a file called `utils.ts`:
+
+```typescript linenums="1" title="utils.ts"
+--8<-- "examples/Modules/utils.ts"
+```
+
+In this file, we define the function `add` in a class called `Calculator` and export that class using the `export` keyword.
+
+!!! important "In TypeScript, the `export` keyword is used to make variables, functions, classes, or interfaces available for use in other modules."
+
+Now we can import and use the `Calculator` class in another file called `main.ts`:
+
+```typescript linenums="1" title="main.ts"
+--8<-- "examples/Modules/main.ts"
+```
+
+!!! important "In TypeScript, the `import` keyword is used to bring in variables, functions, classes, or interfaces from other modules."
+
+In this file, we import the `Calculator` class from the `utils` module using the `import` statement. We then create an instance of the `Calculator` class and use its `add` method
+to add two numbers and display the result in the console.
+
+To compile the TypeScript files, you can run the following command in the terminal:
+
+```bash
+tsc
+``` 
+
+This will compile both `utils.ts` and `main.ts` into JavaScript files (`utils.js` and `main.js`) in the same directory.
+
+If you want to embed the compiled JavaScript into an HTML file, you can create an `index.html` file like this:
+
+```html linenums="1" title="index.html"
+--8<-- "examples/Modules/index.html"
+```
+
+??? important "When using ES6 modules in the browser, the `<script>` tag must have the `type="module"` attribute."
+    This attribute tells the browser to treat the script as a module, enabling the use of `import` and `export` statements within the script. Without this attribute, the browser 
+    will not recognize the module syntax, leading to errors when trying to import or export functionality.
+
+### Union Types
+
+**Union types** in TypeScript allow you to define a variable that can hold multiple types. This is useful when a value can be of different types, and you want to ensure type safety
+while still allowing flexibility.
+
+Here’s a simple example of how to use union types in TypeScript:
+
+```typescript linenums="1"
+--8<-- "examples/Union.ts"
+```
+
+1. The second parameter `padding` is defined as a union type, which means it can be either a `string` or a `number`.
+2. Inside the function, we check the type of `padding` using the `typeof` operator. If `padding` is a `number`, we create a string of spaces with that length. 
+3. If `padding` is a `string`, we use it directly.
+4. If `padding` is neither a `string` nor a `number`, we throw an error.
+
+??? important "Union types are defined using the `|` operator."
+    The `|` operator is used to define union types in TypeScript. It allows you to specify that a variable can be one of several types. For example, `string | number` means that 
+    the variable can be either a string or a number.
+
+## React
+
+React is a popular JavaScript library developed by Facebook for building user interfaces, especially single-page applications. It allows developers to create reusable UI 
+components that manage their own state. React uses a virtual DOM to efficiently update and render components when data changes, improving performance. JSX, a syntax extension for 
+Typescript, is commonly used with React to describe UI elements in a more readable way. React's component-based architecture makes it easy to build complex interfaces by composing 
+smaller, manageable pieces. It’s widely used in modern web development and supported by a large ecosystem of tools and libraries.
+
+![](images/react-logo.svg)
+
+React’s class-based philosophy centers around building UI components using ES6 classes, which encapsulate logic, state, and rendering behavior. Each class component 
+extends `React.Component` and must define a `render()` method that returns JSX to describe the UI. State is managed internally via `this.state`, and updates are triggered using 
+`this.setState()`, allowing components to respond dynamically to user interactions or data changes. Lifecycle methods like `componentDidMount`, `componentDidUpdate`, 
+and `componentWillUnmount` give developers fine-grained control over component behavior at different stages. Props are passed to class components via `this.props`, enabling 
+reusability and composition. Although React has shifted toward functional components with hooks for simplicity and flexibility, class components remain important for understanding 
+React’s evolution and handling complex scenarios. Overall, class components provide a structured, object-oriented approach to building interactive UIs.
+
+The **React hook-based approach** allows developers to manage state and side effects in functional components using built-in hooks like `useState`, `useEffect`, and `useContext`. 
+This leads to less, more modular code and avoids the complexity of class lifecycle methods. Hooks promote reusability through custom hooks and make it easier to share logic across 
+components. However, they require understanding closures, dependency arrays, and render cycles, which can be conceptually challenging for developers with a traditional OOP 
+background. For this reason, we will just use the class-based approach in this hands-on.
+
+!!! important "React is a JavaScript library for building user interfaces using components."
+
+!!! tip "React components can be class-based or functional, we will focus on the class approach."
+
+### TSX files
+
+**TSX (TypeScript + JSX)** is the file format used in React projects that combine TypeScript’s static typing with JSX’s expressive UI syntax. It allows developers to write React 
+components using familiar HTML-like tags while benefiting from TypeScript’s type safety, autocompletion, and error checking. With TSX, you can define props and state types 
+explicitly, making your components more predictable and easier to maintain. This is especially useful in large codebases or teams, where clear contracts between components help 
+avoid bugs.
+
+TypeScript also improves developer tooling, offering better refactoring support and integration with IDEs. TSX files typically use the `.tsx` extension to indicate that they 
+contain JSX syntax alongside TypeScript code. While there’s a learning curve, especially around generics and advanced types, the long-term benefits in scalability and reliability 
+make TSX a popular choice for professional React development.
 
 
+
+
+### Setting up a React Project
+
+To set up a React project, we will use the `Vite` build tool, which is a modern and fast build tool that provides a great developer experience. It supports TypeScript out of the 
+box and is easy to set up.
+
+#### Install Node.js and npm
+
+If you haven't already, install Node.js and npm (Node Package Manager) on your machine. You can download the installer from the [official Node.js website](https://nodejs.org/).
+
+#### Create a New React Project with Vite
+
+Open a terminal and run the following command to create a new React project using Vite:
+
+```bash
+npm create vite@latest <name> -- --template react-ts
+```
+
+where `<name>` is the name of your project. This command will create a new directory with the specified name and set up a React project with TypeScript support.
+
+The `--template react-ts` flag tells Vite to use the React template with TypeScript. If you open the link displayed in the terminal, you should see the default Vite React app 
+running in your browser:
+
+![](images/vite-react-ts.png)
+
+This means that the project has been set up successfully and is ready for development. Vite will automatically reload the page whenever you make changes to the code. So let's 
+analyze the code that Vite generated:
+
+* The folder `node_modules` contains all the dependencies of the project, which are listed in the `package.json` file. You should not modify anything in this folder, as it is
+  managed by npm.
+* The `public` folder contains static assets like images and fonts that are served directly by the web server. You can place any files you want to be publicly accessible in this
+  folder.
+* The `src` folder contains the source code of the project. This is where you will spend most of your time writing code. The main files in this folder are:
+    * `main.tsx`: This is the entry point of the application. It renders the root component (`App`) into the DOM. You do not need to modify this file.
+    * `App.tsx` and `App.css`: `App.tsx` is the main component of the application. It is a functional component that returns the JSX for the app. `App.css` contains the styles for 
+      the App component.
+    * `index.css`: This file contains the global styles for the application. You can modify this file to change the overall look and feel of the app.
+* The root folder contains configuration files for the project and the index HTML file:
+    * `index.html`: This is the main HTML file of the application. It contains a `<div>` with the id `root`, which is where the React app will be rendered.
+    * `package.json`: This file contains metadata about the project, including its dependencies, scripts, and other configurations.
+    * `tsconfig.json`: This file contains TypeScript compiler options and settings for the project.
+    * `vite.config.ts`: This file contains Vite-specific configurations for the project.
+
+### Hello World Component
+
+Now lets replace the default Vite React app with a simple "Hello World" component.
+
+Open the `src/App.tsx` file and replace its content with the following code:
+
+```typescript linenums="1" title="App.tsx"
+--8<-- "examples/React/HelloWorld/src/App.tsx"
+```
+
+1. We import the `./App.css` file, which contains the styles for the `App` component.
+2. We import `React` from the `react` package. `React.Component` is the base class for all React components.
+3. We define a class `App` that extends `React.Component`. This means that `App` is a React component. The two template parameters to the `React.Component` class will be explaied
+   later. Ignore them for now.
+4. The `render()` method is a required method for class components. It returns the JSX that defines the UI of the component. In our case we just return `Hello World!` in a `h1` 
+   tag.
+5. In order the component is available to other modules, we export it using the `export` keyword.
+
+If the changes are not reflected in the browser, you can restart the Vite development server by stopping it (Ctrl+C in the terminal) and running `npm run dev` again or by 
+refreshing the browser.
+
+Now you should see `Hello World!` displayed as level 1 heading in the browser as follows:
+
+![](images/HelloWorld.png)
+
+Currently, our component does not do much, but we will enhance it in the next sections.
+
+### Passing properties to a component
+
+In React, **properties (props)** are a way to pass data from a parent component to a child component. Props are read-only and cannot be modified by the child component. They are
+used to customize the behavior and appearance of a component.
+
+Let's modify our `App` component to accept a `name` prop and display a personalized greeting.
+
+Open the `src/App.tsx` file and add the code to make it look like:
+
+```typescript linenums="1" title="App.tsx"
+--8<-- "examples/React/Props/src/App.tsx"
+```
+
+1. We define an interface `AppProperties` that describes the shape of the properties (often just called props) that the `App` component will receive. 
+2. In this case, it has a single property `name` of type `string`. Note that the `?` after `name` indicates that this property is optional.
+3. We modify the `App` class to extend `React.Component<AppProperties, any>`. This means that the `App` component expects to receive props of type `AppProperties`.
+4. In the `render()` method, we access the `name` prop using `this.props.name`. If `name` is provided, we display a personalized greeting; otherwise, we default to `"Stranger"`.
+
+If you save the changes, the Vite development server should automatically reload the app in the browser. However, since we have not provided a `name` prop yet, it will display 
+`Hello, Stranger!`. So lets provide a name to the `App` component. In order to do that, open the `src/main.tsx` file and modify it to look like this:
+
+```typescript linenums="1" title="main.tsx"
+--8<-- "examples/React/Props/src/main.tsx"
+```
+
+1. This import statement imports the `App` component from the `./App` module. The `./App` module is the file `App.tsx` we were working on just before.
+2. We modify the `ReactDOM.createRoot` call to pass a `name` property to the `App` component with the value `"Rico"`. This is how we can pass data to a component in React.
+
+Now the browser should display `Hello, Rico!` as follows:
+
+![](images/HelloRico.png)
+
+??? important "Properties are passed to components as attributes in JSX."
+    In JSX, properties are passed to components as attributes, similar to how HTML attributes work. For example, in `<App name="Rico" />`, the `name` prop is passed to the `App` 
+    component with the value `"Rico"`.
+
+??? important "Props are read-only and cannot be modified by the child component."
+    Props are meant to be immutable from the perspective of the child component. If a child component needs to modify data, it should use state instead.
+
+??? tip "Properties can be variables or expressions."
+    You can pass variables or expressions as props. For example, `<App name={userName} />` where `userName` is a variable containing a string.
+
+### Adding State to a Component
+
+In React, **state** is a way to manage data that can change over time within a component. Unlike properties, which are passed from parent to child and are read-only, state is 
+managed by the component itself and can be updated using the `setState()` method. When state changes, React re-renders the component to reflect the new state. State is typically 
+used for data that affects the rendering of the component and can be changed by user interactions or other events.
+
+So lets add some state to our `App` component. We will add a button that increments a counter each time it is clicked.
+
+Open the `src/App.tsx` file and modify it to look like this:
+
+```typescript linenums="1" title="App.tsx"
+--8<-- "examples/React/State/src/App.tsx"
+```
+
+1. We define the class `AppState` that describes the shape of the state that the `App` component will manage. 
+2. In this case, it has a single property `count` of type `number` which will be initialized to 0.
+3. We modify the `App` class to extend `React.Component<AppProperties, AppState>`. This means that the `App` component expects to receive props of type `AppProperties` and will 
+   manage state of type `AppState`.
+4. We need to add a constructor to initialize the state. The constructor takes the props as a parameter. 
+5. It calls the `super()` method to pass the props to the base class.
+6. We create a new instance of the `AppState` class and assign it to `this.state`. This initializes the state with a `count` of 0.
+7. We define a method `increment()` that increments the `count` state by 1.
+8. We use the `this.setState()` method to update the state. This method takes an object with the same shape as the state and merges it with the current state.
+9. In the `render()` method, we add a button that...
+10. ...calls the `increment()` method when clicked. We use the `onClick` event handler to bind the button click to the method. Note that we need to bind `this` to the method using the `bind()` 
+    method, otherwise `this` will be undefined inside the method. This is a common pitfall in JavaScript and TypeScript.
+11. We display the current value of the `count` state using `this.state.count`.
+
+If you save the changes, the Vite development server should automatically reload the app in the browser. Now you should see a button containing the text `You clicked this 0 times`.
+Every time you click the button, the counter should increment by 1 as follows:
+
+![](images/HelloCounter.png)
+
+??? important "State is managed within the component and can be updated using `setState()`."
+    State is a mutable data structure that is managed within the component itself. It can be updated using the `setState()` method, which triggers a re-render of the component to 
+    reflect the new state.
+
+!!! important "When state changes, React re-renders the component."
+
+
+!!! task "Create your own React project"
+    Create your own React project using Vite and implement a simple component that displays a number inside a `h1` tag and two buttons, one to increment and one to decrement the 
+    number. The number should be initialized to 0 and should not go below 0. If you encounter any issues during the setup or implementation process, don't hesitate to ask for help. 
+    We take it as given after this task that you know how to create a React project and are ready to start development anytime.

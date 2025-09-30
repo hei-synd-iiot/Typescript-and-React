@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="JavaScriptLibraryMappings">
+    <excludedPredefinedLibrary name="Typescript-and-React/examples/React/HelloWorld/node_modules" />
+    <excludedPredefinedLibrary name="Typescript-and-React/examples/React/Props/node_modules" />
+    <excludedPredefinedLibrary name="Typescript-and-React/examples/React/State/node_modules" />
+    <excludedPredefinedLibrary name="Typescript-and-React/examples/React/UpDown/node_modules" />
+  </component>
+</project>
