@@ -577,6 +577,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#calling-a-rest-api-from-a-react-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      Calling a REST API from a React Component
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -914,6 +923,15 @@
   <a href="#adding-state-to-a-component" class="md-nav__link">
     <span class="md-ellipsis">
       Adding State to a Component
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calling-a-rest-api-from-a-react-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      Calling a REST API from a React Component
     </span>
   </a>
   
@@ -2217,6 +2235,244 @@ reflect the new state.</p>
 number. The number should be initialized to 0 and should not go below 0. If you encounter any issues during the setup or implementation process, don't hesitate to ask for help. 
 We take it as given after this task that you know how to create a React project and are ready to start development anytime.</p>
 </div>
+<h3 id="calling-a-rest-api-from-a-react-component">Calling a REST API from a React Component</h3>
+<p>In this section, we will enhance our React application by integrating it with a REST API. We will use an existing public API to fetch data and display it in our component. 
+For this example, we will use the <em>JSONPlaceholder API</em>, which is a free online REST API that you can use for testing and prototyping.</p>
+<p>First, we need to modify our <code>App</code> component to fetch data from the API when it mounts. We will use the <code>componentDidMount()</code> lifecycle method to perform the API call and update 
+the state with the fetched data once the API call is complete.</p>
+<p>Open the <code>src/App.tsx</code> file and modify it to look like this:</p>
+<div class="language-typescript highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">App.tsx</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-38-1">  1</a></span>
+<span class="normal"><a href="#__codelineno-38-2">  2</a></span>
+<span class="normal"><a href="#__codelineno-38-3">  3</a></span>
+<span class="normal"><a href="#__codelineno-38-4">  4</a></span>
+<span class="normal"><a href="#__codelineno-38-5">  5</a></span>
+<span class="normal"><a href="#__codelineno-38-6">  6</a></span>
+<span class="normal"><a href="#__codelineno-38-7">  7</a></span>
+<span class="normal"><a href="#__codelineno-38-8">  8</a></span>
+<span class="normal"><a href="#__codelineno-38-9">  9</a></span>
+<span class="normal"><a href="#__codelineno-38-10"> 10</a></span>
+<span class="normal"><a href="#__codelineno-38-11"> 11</a></span>
+<span class="normal"><a href="#__codelineno-38-12"> 12</a></span>
+<span class="normal"><a href="#__codelineno-38-13"> 13</a></span>
+<span class="normal"><a href="#__codelineno-38-14"> 14</a></span>
+<span class="normal"><a href="#__codelineno-38-15"> 15</a></span>
+<span class="normal"><a href="#__codelineno-38-16"> 16</a></span>
+<span class="normal"><a href="#__codelineno-38-17"> 17</a></span>
+<span class="normal"><a href="#__codelineno-38-18"> 18</a></span>
+<span class="normal"><a href="#__codelineno-38-19"> 19</a></span>
+<span class="normal"><a href="#__codelineno-38-20"> 20</a></span>
+<span class="normal"><a href="#__codelineno-38-21"> 21</a></span>
+<span class="normal"><a href="#__codelineno-38-22"> 22</a></span>
+<span class="normal"><a href="#__codelineno-38-23"> 23</a></span>
+<span class="normal"><a href="#__codelineno-38-24"> 24</a></span>
+<span class="normal"><a href="#__codelineno-38-25"> 25</a></span>
+<span class="normal"><a href="#__codelineno-38-26"> 26</a></span>
+<span class="normal"><a href="#__codelineno-38-27"> 27</a></span>
+<span class="normal"><a href="#__codelineno-38-28"> 28</a></span>
+<span class="normal"><a href="#__codelineno-38-29"> 29</a></span>
+<span class="normal"><a href="#__codelineno-38-30"> 30</a></span>
+<span class="normal"><a href="#__codelineno-38-31"> 31</a></span>
+<span class="normal"><a href="#__codelineno-38-32"> 32</a></span>
+<span class="normal"><a href="#__codelineno-38-33"> 33</a></span>
+<span class="normal"><a href="#__codelineno-38-34"> 34</a></span>
+<span class="normal"><a href="#__codelineno-38-35"> 35</a></span>
+<span class="normal"><a href="#__codelineno-38-36"> 36</a></span>
+<span class="normal"><a href="#__codelineno-38-37"> 37</a></span>
+<span class="normal"><a href="#__codelineno-38-38"> 38</a></span>
+<span class="normal"><a href="#__codelineno-38-39"> 39</a></span>
+<span class="normal"><a href="#__codelineno-38-40"> 40</a></span>
+<span class="normal"><a href="#__codelineno-38-41"> 41</a></span>
+<span class="normal"><a href="#__codelineno-38-42"> 42</a></span>
+<span class="normal"><a href="#__codelineno-38-43"> 43</a></span>
+<span class="normal"><a href="#__codelineno-38-44"> 44</a></span>
+<span class="normal"><a href="#__codelineno-38-45"> 45</a></span>
+<span class="normal"><a href="#__codelineno-38-46"> 46</a></span>
+<span class="normal"><a href="#__codelineno-38-47"> 47</a></span>
+<span class="normal"><a href="#__codelineno-38-48"> 48</a></span>
+<span class="normal"><a href="#__codelineno-38-49"> 49</a></span>
+<span class="normal"><a href="#__codelineno-38-50"> 50</a></span>
+<span class="normal"><a href="#__codelineno-38-51"> 51</a></span>
+<span class="normal"><a href="#__codelineno-38-52"> 52</a></span>
+<span class="normal"><a href="#__codelineno-38-53"> 53</a></span>
+<span class="normal"><a href="#__codelineno-38-54"> 54</a></span>
+<span class="normal"><a href="#__codelineno-38-55"> 55</a></span>
+<span class="normal"><a href="#__codelineno-38-56"> 56</a></span>
+<span class="normal"><a href="#__codelineno-38-57"> 57</a></span>
+<span class="normal"><a href="#__codelineno-38-58"> 58</a></span>
+<span class="normal"><a href="#__codelineno-38-59"> 59</a></span>
+<span class="normal"><a href="#__codelineno-38-60"> 60</a></span>
+<span class="normal"><a href="#__codelineno-38-61"> 61</a></span>
+<span class="normal"><a href="#__codelineno-38-62"> 62</a></span>
+<span class="normal"><a href="#__codelineno-38-63"> 63</a></span>
+<span class="normal"><a href="#__codelineno-38-64"> 64</a></span>
+<span class="normal"><a href="#__codelineno-38-65"> 65</a></span>
+<span class="normal"><a href="#__codelineno-38-66"> 66</a></span>
+<span class="normal"><a href="#__codelineno-38-67"> 67</a></span>
+<span class="normal"><a href="#__codelineno-38-68"> 68</a></span>
+<span class="normal"><a href="#__codelineno-38-69"> 69</a></span>
+<span class="normal"><a href="#__codelineno-38-70"> 70</a></span>
+<span class="normal"><a href="#__codelineno-38-71"> 71</a></span>
+<span class="normal"><a href="#__codelineno-38-72"> 72</a></span>
+<span class="normal"><a href="#__codelineno-38-73"> 73</a></span>
+<span class="normal"><a href="#__codelineno-38-74"> 74</a></span>
+<span class="normal"><a href="#__codelineno-38-75"> 75</a></span>
+<span class="normal"><a href="#__codelineno-38-76"> 76</a></span>
+<span class="normal"><a href="#__codelineno-38-77"> 77</a></span>
+<span class="normal"><a href="#__codelineno-38-78"> 78</a></span>
+<span class="normal"><a href="#__codelineno-38-79"> 79</a></span>
+<span class="normal"><a href="#__codelineno-38-80"> 80</a></span>
+<span class="normal"><a href="#__codelineno-38-81"> 81</a></span>
+<span class="normal"><a href="#__codelineno-38-82"> 82</a></span>
+<span class="normal"><a href="#__codelineno-38-83"> 83</a></span>
+<span class="normal"><a href="#__codelineno-38-84"> 84</a></span>
+<span class="normal"><a href="#__codelineno-38-85"> 85</a></span>
+<span class="normal"><a href="#__codelineno-38-86"> 86</a></span>
+<span class="normal"><a href="#__codelineno-38-87"> 87</a></span>
+<span class="normal"><a href="#__codelineno-38-88"> 88</a></span>
+<span class="normal"><a href="#__codelineno-38-89"> 89</a></span>
+<span class="normal"><a href="#__codelineno-38-90"> 90</a></span>
+<span class="normal"><a href="#__codelineno-38-91"> 91</a></span>
+<span class="normal"><a href="#__codelineno-38-92"> 92</a></span>
+<span class="normal"><a href="#__codelineno-38-93"> 93</a></span>
+<span class="normal"><a href="#__codelineno-38-94"> 94</a></span>
+<span class="normal"><a href="#__codelineno-38-95"> 95</a></span>
+<span class="normal"><a href="#__codelineno-38-96"> 96</a></span>
+<span class="normal"><a href="#__codelineno-38-97"> 97</a></span>
+<span class="normal"><a href="#__codelineno-38-98"> 98</a></span>
+<span class="normal"><a href="#__codelineno-38-99"> 99</a></span>
+<span class="normal"><a href="#__codelineno-38-100">100</a></span>
+<span class="normal"><a href="#__codelineno-38-101">101</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1"></a><span class="k">import</span><span class="w"> </span><span class="s1">&#39;./App.css&#39;</span>
+</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2"></a><span class="k">import</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">React</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;react&quot;</span><span class="p">;</span>
+</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3"></a>
+</span><span id="__span-38-4"><a id="__codelineno-38-4" name="__codelineno-38-4"></a><span class="kd">interface</span><span class="w"> </span><span class="nx">AppProperties</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-38-5"><a id="__codelineno-38-5" name="__codelineno-38-5"></a><span class="w">    </span><span class="nx">name?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span>
+</span><span id="__span-38-6"><a id="__codelineno-38-6" name="__codelineno-38-6"></a><span class="p">}</span>
+</span><span id="__span-38-7"><a id="__codelineno-38-7" name="__codelineno-38-7"></a>
+</span><span id="__span-38-8"><a id="__codelineno-38-8" name="__codelineno-38-8"></a><span class="kr">type</span><span class="w"> </span><span class="nx">User</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (1)!</span>
+</span><span id="__span-38-9"><a id="__codelineno-38-9" name="__codelineno-38-9"></a><span class="w">    </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">,</span>
+</span><span id="__span-38-10"><a id="__codelineno-38-10" name="__codelineno-38-10"></a><span class="w">    </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
+</span><span id="__span-38-11"><a id="__codelineno-38-11" name="__codelineno-38-11"></a><span class="w">    </span><span class="nx">username</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
+</span><span id="__span-38-12"><a id="__codelineno-38-12" name="__codelineno-38-12"></a><span class="w">    </span><span class="nx">email</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
+</span><span id="__span-38-13"><a id="__codelineno-38-13" name="__codelineno-38-13"></a><span class="w">    </span><span class="nx">address</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-38-14"><a id="__codelineno-38-14" name="__codelineno-38-14"></a><span class="w">        </span><span class="nx">street</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
+</span><span id="__span-38-15"><a id="__codelineno-38-15" name="__codelineno-38-15"></a><span class="w">        </span><span class="nx">suite</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
+</span><span id="__span-38-16"><a id="__codelineno-38-16" name="__codelineno-38-16"></a><span class="w">        </span><span class="nx">city</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
+</span><span id="__span-38-17"><a id="__codelineno-38-17" name="__codelineno-38-17"></a><span class="w">        </span><span class="nx">zipcode</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
+</span><span id="__span-38-18"><a id="__codelineno-38-18" name="__codelineno-38-18"></a><span class="w">        </span><span class="nx">geo</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-38-19"><a id="__codelineno-38-19" name="__codelineno-38-19"></a><span class="w">            </span><span class="nx">lat</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
+</span><span id="__span-38-20"><a id="__codelineno-38-20" name="__codelineno-38-20"></a><span class="w">            </span><span class="nx">lng</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span>
+</span><span id="__span-38-21"><a id="__codelineno-38-21" name="__codelineno-38-21"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-38-22"><a id="__codelineno-38-22" name="__codelineno-38-22"></a><span class="w">    </span><span class="p">},</span>
+</span><span id="__span-38-23"><a id="__codelineno-38-23" name="__codelineno-38-23"></a><span class="w">    </span><span class="nx">phone</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
+</span><span id="__span-38-24"><a id="__codelineno-38-24" name="__codelineno-38-24"></a><span class="w">    </span><span class="nx">website</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
+</span><span id="__span-38-25"><a id="__codelineno-38-25" name="__codelineno-38-25"></a><span class="w">    </span><span class="nx">company</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-38-26"><a id="__codelineno-38-26" name="__codelineno-38-26"></a><span class="w">        </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
+</span><span id="__span-38-27"><a id="__codelineno-38-27" name="__codelineno-38-27"></a><span class="w">        </span><span class="nx">catchPhrase</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
+</span><span id="__span-38-28"><a id="__codelineno-38-28" name="__codelineno-38-28"></a><span class="w">        </span><span class="nx">bs</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span>
+</span><span id="__span-38-29"><a id="__codelineno-38-29" name="__codelineno-38-29"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-38-30"><a id="__codelineno-38-30" name="__codelineno-38-30"></a><span class="p">}</span>
+</span><span id="__span-38-31"><a id="__codelineno-38-31" name="__codelineno-38-31"></a>
+</span><span id="__span-38-32"><a id="__codelineno-38-32" name="__codelineno-38-32"></a><span class="kd">class</span><span class="w"> </span><span class="nx">AppState</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-38-33"><a id="__codelineno-38-33" name="__codelineno-38-33"></a><span class="w">    </span><span class="nx">count</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span>
+</span><span id="__span-38-34"><a id="__codelineno-38-34" name="__codelineno-38-34"></a><span class="w">    </span><span class="nx">users</span><span class="o">:</span><span class="w"> </span><span class="kt">User</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="c1">// (2)!</span>
+</span><span id="__span-38-35"><a id="__codelineno-38-35" name="__codelineno-38-35"></a><span class="p">}</span>
+</span><span id="__span-38-36"><a id="__codelineno-38-36" name="__codelineno-38-36"></a>
+</span><span id="__span-38-37"><a id="__codelineno-38-37" name="__codelineno-38-37"></a><span class="kd">class</span><span class="w"> </span><span class="nx">App</span><span class="w"> </span><span class="k">extends</span><span class="w"> </span><span class="nx">React</span><span class="p">.</span><span class="nx">Component</span><span class="o">&lt;</span><span class="nx">AppProperties</span><span class="p">,</span><span class="w"> </span><span class="nx">AppState</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-38-38"><a id="__codelineno-38-38" name="__codelineno-38-38"></a>
+</span><span id="__span-38-39"><a id="__codelineno-38-39" name="__codelineno-38-39"></a><span class="w">    </span><span class="kr">constructor</span><span class="p">(</span><span class="nx">props</span><span class="o">:</span><span class="w"> </span><span class="kt">AppProperties</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-38-40"><a id="__codelineno-38-40" name="__codelineno-38-40"></a><span class="w">        </span><span class="k">super</span><span class="p">(</span><span class="nx">props</span><span class="p">);</span>
+</span><span id="__span-38-41"><a id="__codelineno-38-41" name="__codelineno-38-41"></a><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="nx">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">AppState</span><span class="p">();</span>
+</span><span id="__span-38-42"><a id="__codelineno-38-42" name="__codelineno-38-42"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-38-43"><a id="__codelineno-38-43" name="__codelineno-38-43"></a>
+</span><span id="__span-38-44"><a id="__codelineno-38-44" name="__codelineno-38-44"></a><span class="w">    </span><span class="nx">componentDidMount</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (3)!</span>
+</span><span id="__span-38-45"><a id="__codelineno-38-45" name="__codelineno-38-45"></a><span class="w">        </span><span class="nx">fetch</span><span class="p">(</span><span class="s1">&#39;https://jsonplaceholder.typicode.com/users&#39;</span><span class="p">)</span><span class="w"> </span><span class="c1">// (4)!</span>
+</span><span id="__span-38-46"><a id="__codelineno-38-46" name="__codelineno-38-46"></a><span class="w">            </span><span class="p">.</span><span class="nx">then</span><span class="p">((</span><span class="nx">res</span><span class="o">:</span><span class="w"> </span><span class="kt">Response</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">any</span><span class="o">&gt;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">())</span><span class="w"> </span><span class="c1">// (5)!</span>
+</span><span id="__span-38-47"><a id="__codelineno-38-47" name="__codelineno-38-47"></a><span class="w">            </span><span class="p">.</span><span class="nx">then</span><span class="p">((</span><span class="nx">users</span><span class="o">:</span><span class="w"> </span><span class="kt">User</span><span class="p">[])</span><span class="o">:</span><span class="w"> </span><span class="ow">void</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">setState</span><span class="p">({</span><span class="nx">users</span><span class="o">:</span><span class="w"> </span><span class="kt">users</span><span class="p">}))</span><span class="w">  </span><span class="c1">// (6)!</span>
+</span><span id="__span-38-48"><a id="__codelineno-38-48" name="__codelineno-38-48"></a><span class="w">            </span><span class="p">.</span><span class="k">catch</span><span class="p">((</span><span class="nx">error</span><span class="o">:</span><span class="w"> </span><span class="kt">Error</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="ow">void</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (7)!</span>
+</span><span id="__span-38-49"><a id="__codelineno-38-49" name="__codelineno-38-49"></a><span class="w">                </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Error fetching users:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+</span><span id="__span-38-50"><a id="__codelineno-38-50" name="__codelineno-38-50"></a><span class="w">            </span><span class="p">});</span>
+</span><span id="__span-38-51"><a id="__codelineno-38-51" name="__codelineno-38-51"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-38-52"><a id="__codelineno-38-52" name="__codelineno-38-52"></a>
+</span><span id="__span-38-53"><a id="__codelineno-38-53" name="__codelineno-38-53"></a><span class="w">    </span><span class="nx">componentWillUnmount</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (8)!</span>
+</span><span id="__span-38-54"><a id="__codelineno-38-54" name="__codelineno-38-54"></a><span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;componentWillUnmount() called&#39;</span><span class="p">);</span>
+</span><span id="__span-38-55"><a id="__codelineno-38-55" name="__codelineno-38-55"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-38-56"><a id="__codelineno-38-56" name="__codelineno-38-56"></a>
+</span><span id="__span-38-57"><a id="__codelineno-38-57" name="__codelineno-38-57"></a><span class="w">    </span><span class="nx">shouldComponentUpdate</span><span class="p">(</span><span class="nx">nextProps</span><span class="o">:</span><span class="w"> </span><span class="kt">Readonly</span><span class="o">&lt;</span><span class="nx">AppProperties</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="nx">nextState</span><span class="o">:</span><span class="w"> </span><span class="kt">Readonly</span><span class="o">&lt;</span><span class="nx">AppState</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="nx">nextContext</span><span class="o">:</span><span class="w"> </span><span class="kt">any</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (9)!</span>
+</span><span id="__span-38-58"><a id="__codelineno-38-58" name="__codelineno-38-58"></a><span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;shouldComponentUpdate() called&#39;</span><span class="p">);</span>
+</span><span id="__span-38-59"><a id="__codelineno-38-59" name="__codelineno-38-59"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+</span><span id="__span-38-60"><a id="__codelineno-38-60" name="__codelineno-38-60"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-38-61"><a id="__codelineno-38-61" name="__codelineno-38-61"></a>
+</span><span id="__span-38-62"><a id="__codelineno-38-62" name="__codelineno-38-62"></a><span class="w">    </span><span class="nx">componentDidUpdate</span><span class="p">(</span><span class="nx">prevProps</span><span class="o">:</span><span class="w"> </span><span class="kt">Readonly</span><span class="o">&lt;</span><span class="nx">AppProperties</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="nx">prevState</span><span class="o">:</span><span class="w"> </span><span class="kt">Readonly</span><span class="o">&lt;</span><span class="nx">AppState</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="nx">snapshot?</span><span class="o">:</span><span class="w"> </span><span class="kt">any</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (10)!</span>
+</span><span id="__span-38-63"><a id="__codelineno-38-63" name="__codelineno-38-63"></a><span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;componentDidUpdate() called&#39;</span><span class="p">);</span>
+</span><span id="__span-38-64"><a id="__codelineno-38-64" name="__codelineno-38-64"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-38-65"><a id="__codelineno-38-65" name="__codelineno-38-65"></a>
+</span><span id="__span-38-66"><a id="__codelineno-38-66" name="__codelineno-38-66"></a><span class="w">    </span><span class="nx">componentDidCatch</span><span class="p">(</span><span class="nx">error</span><span class="o">:</span><span class="w"> </span><span class="kt">Error</span><span class="p">,</span><span class="w"> </span><span class="nx">errorInfo</span><span class="o">:</span><span class="w"> </span><span class="kt">React.ErrorInfo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (11)!</span>
+</span><span id="__span-38-67"><a id="__codelineno-38-67" name="__codelineno-38-67"></a><span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Error caught in componentDidCatch:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">,</span><span class="w"> </span><span class="nx">errorInfo</span><span class="p">);</span>
+</span><span id="__span-38-68"><a id="__codelineno-38-68" name="__codelineno-38-68"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-38-69"><a id="__codelineno-38-69" name="__codelineno-38-69"></a>
+</span><span id="__span-38-70"><a id="__codelineno-38-70" name="__codelineno-38-70"></a><span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="nx">increment</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-38-71"><a id="__codelineno-38-71" name="__codelineno-38-71"></a><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="nx">setState</span><span class="p">({</span>
+</span><span id="__span-38-72"><a id="__codelineno-38-72" name="__codelineno-38-72"></a><span class="w">            </span><span class="nx">count</span><span class="o">:</span><span class="w"> </span><span class="kt">this.state.count</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span>
+</span><span id="__span-38-73"><a id="__codelineno-38-73" name="__codelineno-38-73"></a><span class="w">        </span><span class="p">});</span>
+</span><span id="__span-38-74"><a id="__codelineno-38-74" name="__codelineno-38-74"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-38-75"><a id="__codelineno-38-75" name="__codelineno-38-75"></a>
+</span><span id="__span-38-76"><a id="__codelineno-38-76" name="__codelineno-38-76"></a><span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="nx">renderUsers</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (12)!</span>
+</span><span id="__span-38-77"><a id="__codelineno-38-77" name="__codelineno-38-77"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-38-78"><a id="__codelineno-38-78" name="__codelineno-38-78"></a><span class="w">            </span><span class="o">&lt;</span><span class="nx">ul</span><span class="o">&gt;</span>
+</span><span id="__span-38-79"><a id="__codelineno-38-79" name="__codelineno-38-79"></a><span class="w">                </span><span class="p">{</span><span class="k">this</span><span class="p">.</span><span class="nx">state</span><span class="p">.</span><span class="nx">users</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">user</span><span class="o">:</span><span class="w"> </span><span class="kt">User</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="c1">// (13)!</span>
+</span><span id="__span-38-80"><a id="__codelineno-38-80" name="__codelineno-38-80"></a><span class="w">                    </span><span class="o">&lt;</span><span class="nx">li</span><span class="w"> </span><span class="nx">key</span><span class="o">=</span><span class="p">{</span><span class="nx">user</span><span class="p">.</span><span class="nx">id</span><span class="p">}</span><span class="o">&gt;</span>
+</span><span id="__span-38-81"><a id="__codelineno-38-81" name="__codelineno-38-81"></a><span class="w">                        </span><span class="o">&lt;</span><span class="nx">span</span><span class="w"> </span><span class="nx">className</span><span class="o">=</span><span class="s2">&quot;name&quot;</span><span class="o">&gt;</span><span class="p">{</span><span class="nx">user</span><span class="p">.</span><span class="nx">name</span><span class="p">}</span><span class="o">&lt;</span><span class="err">/span&gt;: &lt;a className=&quot;email&quot; href={&quot;mailto:&quot; + user.email}&gt;{user.email}&lt;/a&gt;</span>
+</span><span id="__span-38-82"><a id="__codelineno-38-82" name="__codelineno-38-82"></a><span class="w">                    </span><span class="o">&lt;</span><span class="err">/li&gt;</span>
+</span><span id="__span-38-83"><a id="__codelineno-38-83" name="__codelineno-38-83"></a><span class="w">                </span><span class="p">))}</span>
+</span><span id="__span-38-84"><a id="__codelineno-38-84" name="__codelineno-38-84"></a><span class="w">            </span><span class="o">&lt;</span><span class="err">/ul&gt;</span>
+</span><span id="__span-38-85"><a id="__codelineno-38-85" name="__codelineno-38-85"></a><span class="w">        </span><span class="p">);</span>
+</span><span id="__span-38-86"><a id="__codelineno-38-86" name="__codelineno-38-86"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-38-87"><a id="__codelineno-38-87" name="__codelineno-38-87"></a>
+</span><span id="__span-38-88"><a id="__codelineno-38-88" name="__codelineno-38-88"></a><span class="w">    </span><span class="nx">render</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-38-89"><a id="__codelineno-38-89" name="__codelineno-38-89"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="o">&lt;</span><span class="nx">div</span><span class="o">&gt;</span>
+</span><span id="__span-38-90"><a id="__codelineno-38-90" name="__codelineno-38-90"></a><span class="w">            </span><span class="o">&lt;</span><span class="nx">h1</span><span class="o">&gt;</span><span class="nx">Hello</span><span class="w"> </span><span class="p">{</span><span class="k">this</span><span class="p">.</span><span class="nx">props</span><span class="p">.</span><span class="nx">name</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s2">&quot;Stranger&quot;</span><span class="p">}</span><span class="o">!&lt;</span><span class="err">/h1&gt;</span>
+</span><span id="__span-38-91"><a id="__codelineno-38-91" name="__codelineno-38-91"></a><span class="w">            </span><span class="o">&lt;</span><span class="nx">button</span>
+</span><span id="__span-38-92"><a id="__codelineno-38-92" name="__codelineno-38-92"></a><span class="w">                </span><span class="nx">onClick</span><span class="o">=</span><span class="p">{</span><span class="k">this</span><span class="p">.</span><span class="nx">increment</span><span class="p">.</span><span class="nx">bind</span><span class="p">(</span><span class="k">this</span><span class="p">)}</span>
+</span><span id="__span-38-93"><a id="__codelineno-38-93" name="__codelineno-38-93"></a><span class="w">                </span><span class="o">&gt;</span><span class="nx">You</span><span class="w"> </span><span class="nx">clicked</span><span class="w"> </span><span class="k">this</span><span class="w"> </span><span class="p">{</span><span class="k">this</span><span class="p">.</span><span class="nx">state</span><span class="p">.</span><span class="nx">count</span><span class="p">}</span><span class="w"> </span><span class="nx">times</span>
+</span><span id="__span-38-94"><a id="__codelineno-38-94" name="__codelineno-38-94"></a><span class="w">            </span><span class="o">&lt;</span><span class="err">/button&gt;</span>
+</span><span id="__span-38-95"><a id="__codelineno-38-95" name="__codelineno-38-95"></a><span class="w">            </span><span class="o">&lt;</span><span class="nx">h2</span><span class="o">&gt;</span><span class="nx">Users</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="nx">JSONPlaceholder</span><span class="o">:&lt;</span><span class="err">/h2&gt;</span>
+</span><span id="__span-38-96"><a id="__codelineno-38-96" name="__codelineno-38-96"></a><span class="w">            </span><span class="p">{</span><span class="k">this</span><span class="p">.</span><span class="nx">renderUsers</span><span class="p">()</span><span class="w"> </span><span class="cm">/* (14)! */</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-38-97"><a id="__codelineno-38-97" name="__codelineno-38-97"></a><span class="w">        </span><span class="o">&lt;</span><span class="err">/div&gt;);</span>
+</span><span id="__span-38-98"><a id="__codelineno-38-98" name="__codelineno-38-98"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-38-99"><a id="__codelineno-38-99" name="__codelineno-38-99"></a><span class="p">}</span>
+</span><span id="__span-38-100"><a id="__codelineno-38-100" name="__codelineno-38-100"></a>
+</span><span id="__span-38-101"><a id="__codelineno-38-101" name="__codelineno-38-101"></a><span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="nx">App</span>
+</span></code></pre></div></td></tr></table></div>
+<ol>
+<li>We need to to define the structure of the data we expect to receive from the API. In this case, we will fetch a list of users, so we define a type <code>User</code> that describes the 
+   shape of a user object. <code>type</code> allows us to define a custom type in TypeScript with just properties and it can be nested.</li>
+<li>We have to add a list of users to the state. We modify the <code>AppState</code> class to include a <code>users</code> property, which is an array of <code>User</code> objects and initialize it to an empty
+   list.</li>
+<li>The <code>componentDidMount()</code> method is a lifecycle method that is called after the component has been rendered to the DOM. This is a good place to perform API calls, as the 
+   component is now ready to display its data.</li>
+<li>We use the <code>fetch()</code> function to make a GET request to the JSONPlaceholder API to fetch a list of users. The <code>fetch()</code> function returns a promise that resolves to the response 
+   of the request. Note that <code>fetch()</code> uses per default the HTTP <code>GET</code> method. You can specify other methods like <code>POST</code>, <code>PUT</code>, or <code>DELETE</code> by passing an options object as the 
+   second parameter to <code>fetch()</code>.</li>
+<li>We use the <code>then()</code> method to handle the response of the request. The first <code>then()</code> method converts the response to JSON format using the <code>response.json()</code> method, which also 
+   returns a promise itself.</li>
+<li>The second <code>then()</code> method receives the parsed JSON data as an array of <code>User</code> objects. We will update the state with this data using the <code>this.setState()</code> method.</li>
+<li>We add a <code>catch()</code> method to handle any errors that may occur during the fetch operation. If an error occurs, we log it to the console.</li>
+<li>The <code>componentWillUnmount()</code> method is a lifecycle method called just before the component is removed from the DOM. This is a good place to perform any necessary 
+   cleanup, such as aborting ongoing API requests or removing event listeners.</li>
+<li>Using the <code>shouldComponentUpdate()</code> method, we can optimize the rendering of our component by preventing unnecessary updates. This method is called before every render and 
+   allows us to compare the current props and state with the next props and state. If we return <code>false</code>, the component will not re-render.</li>
+<li>The <code>componentDidUpdate()</code> method is a lifecycle method that is called after the component has been updated. This is a good place to perform any side effects that depend on the updated 
+    state or props.</li>
+<li>The <code>compoenentDidCatch()</code> method is a lifecycle method that is called when an error is thrown in a child component. This is a good place to log the error and display a 
+    fallback UI.</li>
+<li>We added a new private method called <code>renderUsers()</code> that renders the list of users. We are using the <code>map()</code> method to iterate over the <code>users</code> array in the state and create 
+    a list item for each user including his name and email address.</li>
+<li>The <code>map()</code> method returns a new array containing the results of calling a provided function on every element in the calling array. In this case, we are using it to create a
+    list of JSX elements representing each user.</li>
+<li>Here we call the <code>renderUsers()</code> method inside the <code>render()</code> method to display the list of users below the greeting message.</li>
+</ol>
+<p>After those changes, the website should display a list of users fetched from the JSONPlaceholder API as follows:</p>
+<p><img alt="" src="images/AJAX.png" /></p>
 
 
 
