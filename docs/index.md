@@ -731,3 +731,48 @@ Every time you click the button, the counter should increment by 1 as follows:
     Create your own React project using Vite and implement a simple component that displays a number inside a `h1` tag and two buttons, one to increment and one to decrement the 
     number. The number should be initialized to 0 and should not go below 0. If you encounter any issues during the setup or implementation process, don't hesitate to ask for help. 
     We take it as given after this task that you know how to create a React project and are ready to start development anytime.
+
+### Calling a REST API from a React Component
+
+In this section, we will enhance our React application by integrating it with a REST API. We will use an existing public API to fetch data and display it in our component. 
+For this example, we will use the _JSONPlaceholder API_, which is a free online REST API that you can use for testing and prototyping.
+
+First, we need to modify our `App` component to fetch data from the API when it mounts. We will use the `componentDidMount()` lifecycle method to perform the API call and update 
+the state with the fetched data once the API call is complete.
+
+Open the `src/App.tsx` file and modify it to look like this:
+
+```typescript linenums="1" title="App.tsx"
+--8<-- "examples/React/AJAX/src/App.tsx"
+```
+
+1. We need to to define the structure of the data we expect to receive from the API. In this case, we will fetch a list of users, so we define a type `User` that describes the 
+   shape of a user object. `type` allows us to define a custom type in TypeScript with just properties and it can be nested.
+2. We have to add a list of users to the state. We modify the `AppState` class to include a `users` property, which is an array of `User` objects and initialize it to an empty
+   list.
+3. The `componentDidMount()` method is a lifecycle method that is called after the component has been rendered to the DOM. This is a good place to perform API calls, as the 
+   component is now ready to display its data.
+4. We use the `fetch()` function to make a GET request to the JSONPlaceholder API to fetch a list of users. The `fetch()` function returns a promise that resolves to the response 
+   of the request. Note that `fetch()` uses per default the HTTP `GET` method. You can specify other methods like `POST`, `PUT`, or `DELETE` by passing an options object as the 
+   second parameter to `fetch()`.
+5. We use the `then()` method to handle the response of the request. The first `then()` method converts the response to JSON format using the `response.json()` method, which also 
+   returns a promise itself.
+6. The second `then()` method receives the parsed JSON data as an array of `User` objects. We will update the state with this data using the `this.setState()` method.
+7. We add a `catch()` method to handle any errors that may occur during the fetch operation. If an error occurs, we log it to the console.
+8. The `componentWillUnmount()` method is a lifecycle method called just before the component is removed from the DOM. This is a good place to perform any necessary 
+   cleanup, such as aborting ongoing API requests or removing event listeners.
+9. Using the `shouldComponentUpdate()` method, we can optimize the rendering of our component by preventing unnecessary updates. This method is called before every render and 
+   allows us to compare the current props and state with the next props and state. If we return `false`, the component will not re-render.
+10. The `componentDidUpdate()` method is a lifecycle method that is called after the component has been updated. This is a good place to perform any side effects that depend on the updated 
+    state or props.
+11. The `compoenentDidCatch()` method is a lifecycle method that is called when an error is thrown in a child component. This is a good place to log the error and display a 
+    fallback UI.
+12. We added a new private method called `renderUsers()` that renders the list of users. We are using the `map()` method to iterate over the `users` array in the state and create 
+    a list item for each user including his name and email address.
+13. The `map()` method returns a new array containing the results of calling a provided function on every element in the calling array. In this case, we are using it to create a
+    list of JSX elements representing each user.
+14. Here we call the `renderUsers()` method inside the `render()` method to display the list of users below the greeting message.
+
+After those changes, the website should display a list of users fetched from the JSONPlaceholder API as follows:
+
+![](images/AJAX.png)
